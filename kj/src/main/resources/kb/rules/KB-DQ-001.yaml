@@ -1,0 +1,26 @@
+id: KB-DQ-001
+name: 传感器故障或超量程
+version: 2
+status: stable
+type: 数据质量
+scope:
+  each: {kind: METHANE}
+levels:
+  - level: 提示
+    when: "self.fault >= 1 or self.overRange >= 1"
+    clear: "self.fault < 1 and self.overRange < 1"
+    offDelay: 10m
+rationale:
+  cause: 读数为空、带故障状态位，或超出量程（如公开数据集中的 30.0、40.0 故障码）
+  consequence: 该测点数据不可用；与闭锁有关的测点故障时分站应已故障闭锁断电
+  action: 检修或更换传感器，期间人工检测；经大于 4% 甲烷冲击的载体催化传感器须及时调校或更换
+  responseTime: 当班
+references:
+  - {source: AJ138, clause: 实时数据状态位（传感器故障、超量程）}
+  - {source: AQ1029, clause: 8.4.6（故障期间人工监测）、8.4.7（大于4%冲击后调校或更换）}
+  - {source: GZ2025, clause: 第528条（故障闭锁与自诊断）}
+changeLog: v2（回测后）：关延时 1→10 分钟，故障码间歇出现时合并为一条（v1 抖动 327 次）
+tests:
+  - name: 故障码出现后恢复
+    series: {self: "0.3x30, 30x10, 0.3x700"}
+    expect: ["30:提示", "640:正常"]

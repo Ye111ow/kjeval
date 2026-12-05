@@ -1,0 +1,186 @@
+# 巷道三维孪生的故障目录（故障类型 → 判定方式 → 依据 → 三维中的反馈 → 处置要点）
+# 判定只用中心站已有的数据：测点值与状态位（138 号文实时数据状态位）、断电器供电/馈电、分站通信、
+# 链路故障服务的链路状态、知识库规则告警、主备主机状态。门限优先取测点配置（表19），配置没有的才用这里的 limit。
+# category：环境超限、通风、控制执行、传感器与数据、通信网络、主机、综合研判
+# level：critical（红）、warning（琥珀）、notice（蓝）
+faults:
+  - id: F01
+    name: 甲烷超限报警
+    category: 环境超限
+    level: warning
+    detect: {type: POINT_ALARM, kind: 甲烷}
+    basis: 《煤矿安全规程》(2025)第536条表19（报警浓度）；AQ 1029—2019 第6.2、6.3条（甲烷传感器设置）
+    feedback: 测点变琥珀色并闪烁；沿风流下游巷道出现琥珀色瓦斯云
+    action: 查明原因，加强通风，必要时停止作业；超限持续 5 分钟以上派员现场核查
+    test: E1
+  - id: F02
+    name: 甲烷超限断电
+    category: 控制执行
+    level: critical
+    detect: {type: RELAY_CUT_BY_METHANE}
+    basis: 《煤矿安全规程》(2025)第536条表19（断电浓度与断电范围）、第528条；AQ 6201—2019 第5.5.2.1条
+    feedback: 断电范围内的设备（采煤机、刮板输送机、掘进机等）变暗并加红色轮廓；断电器标记“断电”
+    action: 撤出人员，查明瓦斯来源；浓度低于复电浓度后自动复电
+    test: E1、E2、E3
+  - id: F03
+    name: 一氧化碳超限
+    category: 环境超限
+    level: warning
+    detect: {type: POINT_ALARM, kind: 一氧化碳, limit: 24}
+    basis: AQ 1029—2019 第7.1.2、7.1.3条（报警浓度 0.0024%CO，即 24 ppm）
+    feedback: 测点变红；该巷道出现灰色烟雾粒子
+    action: 排查自然发火、带式输送机滚筒摩擦等火源
+    test: ""
+  - id: F04
+    name: 温度超限
+    category: 环境超限
+    level: warning
+    detect: {type: POINT_ALARM, kind: 温度, limit: 30}
+    basis: AQ 1029—2019 第7.7.2条（采煤工作面温度传感器报警值 30℃）
+    feedback: 测点变橙色，所在巷道呈暖色
+    action: 检查供风量与热源
+    test: ""
+  - id: F05
+    name: 风速超出允许范围
+    category: 通风
+    level: warning
+    detect: {type: WIND_RANGE, min: 0.25, max: 6}
+    basis: 《煤矿安全规程》(2025)第157条表6（输送机巷，采区进、回风巷 0.25～6 m/s；数值按 2016 年版第136条表5 原文核对）；AQ 1029—2019 第7.2条（超限声光报警）
+    feedback: 风流粒子变慢变稀（风速低）或变快（风速高），测点变琥珀色
+    action: 检查风门、风窗和巷道堵塞，调整风量
+    test: ""
+  - id: F06
+    name: 局部通风机停风
+    category: 通风
+    level: critical
+    detect: {type: FAN_STOPPED}
+    basis: 《煤矿安全规程》(2025)第183条（七）、第184条；AQ 1029—2019 第7.9条（局部通风机设置开停传感器）
+    feedback: 局部通风机叶轮停止、风筒变灰，掘进巷道内风流粒子消失
+    action: 撤出人员，切断停风区非本安电源，设置栅栏；恢复通风须按规程第197条排放瓦斯
+    test: E7
+  - id: F07
+    name: 风电闭锁
+    category: 控制执行
+    level: critical
+    detect: {type: FAN_LOCKED}
+    basis: AQ 6201 报批稿第5.5.2.2条 d)、e)；《煤矿安全规程》(2025)第183条（七）
+    feedback: 局部通风机加锁形标记；掘进巷道设备断电
+    action: 甲烷降到 1.5% 以下后自动解锁，人工启动局部通风机
+    test: E7
+  - id: F08
+    name: 传感器故障（断线）
+    category: 传感器与数据
+    level: critical
+    detect: {type: POINT_STATUS, bit: SENSOR_FAULT, exceptBit: OVER_RANGE}
+    basis: 《煤矿安全规程》(2025)第528条（与闭锁控制有关的设备故障时切断电源并闭锁）；AQ 1029—2019 第8.4.6条（故障期间人工监测）；4～20 mA 断线判据 小于 3.6 mA（NAMUR NE43）
+    feedback: 测点变灰并打叉；相关断电器故障闭锁
+    action: 安排人工检测，检修或更换传感器
+    test: E8
+  - id: F09
+    name: 传感器超量程
+    category: 传感器与数据
+    level: warning
+    detect: {type: POINT_STATUS, bit: OVER_RANGE}
+    basis: 安监总厅规划〔2016〕138号 实时数据状态位（超量程）、异常类型 008；AQ 1029—2019 第8.4.7条（大于 4% 冲击后调校或更换）
+    feedback: 测点紫色闪烁
+    action: 用便携仪复核，调校或更换
+    test: ""
+  - id: F10
+    name: 标校或非真实数据
+    category: 传感器与数据
+    level: notice
+    detect: {type: POINT_STATUS, bit: CALIBRATE}
+    basis: 国家矿山安全监察局综合司 2021 年通知 第三部分（标注传感器标校等非真实报警数据）
+    feedback: 测点外加蓝色虚线圈，标注“标校”
+    action: 核对标校记录，在报警记录中标注非真实报警
+    test: ""
+  - id: F11
+    name: 馈电异常
+    category: 控制执行
+    level: critical
+    detect: {type: FEED_MISMATCH}
+    basis: 《煤矿安全规程》(2025)第528条（断电、馈电状态监测和报警）；AQ 6201—2019 第3.22条（馈电异常）；138号 异常类型 003
+    feedback: 断电器与被控设备之间的电缆闪烁琥珀色
+    action: 检查被控开关是否拒动，必要时人工断电
+    test: E9
+  - id: F12
+    name: 分站通信中断
+    category: 通信网络
+    level: critical
+    detect: {type: STATION_OFFLINE}
+    basis: 《煤矿安全规程》(2025)第528条（主机或线缆故障时闭锁功能不受影响）；138号 异常类型 006 分站不通
+    feedback: 分站与环网之间的通信电缆变红色虚线，分站闪烁；分站就地闭锁继续有效
+    action: 检查分站电源和通信线路；分站断网期间就地控制，恢复后续传
+    test: E2、E10、E11
+  - id: F13
+    name: 链路断开（线缆故障）
+    category: 通信网络
+    level: critical
+    detect: {type: LINK, field: down}
+    basis: 《煤矿安全规程》(2025)第528条；AQ 6201 报批稿第5.7.7条（故障丢失信息 ≤60s）
+    feedback: 该区域的通信电缆在中部断开，断点处红色标记
+    action: 沿线检查线缆与交换机端口
+    test: E2、E10
+  - id: F14
+    name: 链路半开（无应答）
+    category: 通信网络
+    level: critical
+    detect: {type: LINK, field: frozen}
+    basis: 138号 异常类型 006 分站不通；《煤矿安全规程》(2025)第533条
+    feedback: 通信电缆变灰，数据包粒子停止
+    action: 中心站读超时判定分站不通，重建连接
+    test: E11
+  - id: F15
+    name: 链路时延抖动
+    category: 通信网络
+    level: warning
+    detect: {type: LINK, field: latencyMs}
+    basis: AQ 6201 报批稿第5.7.4条（最大巡检周期 ≤20s）
+    feedback: 通信电缆上的数据包粒子变慢、间隔不均，电缆呈琥珀色
+    action: 检查环网负载与交换设备
+    test: E6
+  - id: F16
+    name: 链路带宽受限
+    category: 通信网络
+    level: notice
+    detect: {type: LINK, field: bandwidthBps}
+    basis: AQ 6201 报批稿第5.7.4条；煤安监函〔2016〕5号（主干网采用工业以太网）
+    feedback: 通信电缆变细，数据包粒子稀疏
+    action: 核对巡检周期是否仍满足要求
+    test: E5
+  - id: F17
+    name: 报文拆包或误码
+    category: 通信网络
+    level: warning
+    detect: {type: LINK, field: pendingFaults}
+    basis: AQ 6201 报批稿第5.7.9条（误码率 ≤10⁻⁹，出现时须检出且不影响运行）
+    feedback: 通信电缆上出现红色碎片粒子
+    action: 中心站丢弃坏帧并重新对齐；持续出现时检查线路干扰
+    test: E15、P1
+  - id: F18
+    name: 中心站主机故障
+    category: 主机
+    level: critical
+    detect: {type: HOST_DOWN}
+    basis: 《煤矿安全规程》(2025)第527条（备份主机 60s 内自动投入工作）
+    feedback: 地面中心站的故障主机变红，热备主机标为“工作”
+    action: 确认备机已接管，检修故障主机
+    test: E13
+  - id: F19
+    name: 煤与瓦斯突出预警
+    category: 综合研判
+    level: critical
+    detect: {type: KB_RULE, prefix: KB-OUT}
+    basis: AQ 6201—2019 第5.5.2.3、5.5.2.4条（突出报警与断电闭锁）；《防治煤与瓦斯突出细则》
+    feedback: 工作面、回风巷整段闪烁红色，并标出参与判定的测点
+    action: 立即撤人，切断相关区域电源，按突出应急预案处置
+    test: ""
+  - id: F20
+    name: 知识库规则告警
+    category: 综合研判
+    level: notice
+    detect: {type: KB_RULE, prefix: KB-}
+    basis: 安全监控知识库对应规则的出处（见规则库）
+    feedback: 规则绑定的测点上方显示告警标签
+    action: 按知识库处置预案执行
+    test: ""

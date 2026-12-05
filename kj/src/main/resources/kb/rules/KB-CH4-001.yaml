@@ -1,0 +1,55 @@
+id: KB-CH4-001
+name: 甲烷分级（报警—断电—超限持续）
+version: 3
+status: stable
+type: 分级阈值＋回差＋持续时间
+scope:
+  each: {kind: METHANE, thresholds: true}
+params:
+  HOLD: {value: 180, unit: s, basis: ISA-18.2 关延时（防抖），v3 由 60s 调为 180s（v2 回测仍有 26% 抖动）：表19 多数地点复电浓度与报警浓度同为 1.0%，没有回差，数据分辨率 0.1% 时读数在 0.9 与 1.0 间跳动会反复报警（v1 回测抖动占 79%）；告警显示保持 180s，实际断电、复电仍由分站按表19 执行}
+levels:
+  - level: 报警
+    when: "self.value >= self.alarmTh"
+    clear: "self.value < self.restoreTh"
+    offDelay: $HOLD
+  - level: 断电
+    when: "self.value >= self.cutTh"
+    clear: "self.value < self.restoreTh"
+    offDelay: $HOLD
+  - level: 紧急核查
+    when: "self.value >= self.alarmTh"
+    clear: "self.value < self.restoreTh"
+    onDelay: 5m
+suppress: "self.calibrating(2m)"
+suppressNote: 测点处于标校状态（138号文状态位 bit2），按非真实报警标注
+rationale:
+  cause: 甲烷浓度达到表19 规定的报警或断电浓度；超限持续 5 分钟以上说明处置不及时
+  consequence: 瓦斯积聚，存在爆炸风险
+  action: 报警即查明原因；达到断电浓度切断断电范围内非本安电源；浓度低于复电浓度才复电；超限超过 5 分钟须派员现场核查
+  responseTime: 立即
+references:
+  - {source: GZ2025, clause: 第536条表19（报警、断电、复电浓度与断电范围）}
+  - {source: N2021A, clause: 第五部分（超限虽不到3%但超限时长超过5分钟的立即派员现场核查）}
+  - {source: N2021A, clause: 第三部分（标注传感器标校等非真实报警数据）}
+falsePositives:
+  - 标校时通入标准气样（已用标校状态位抑制）
+  - 断电试验（应同时置标校或试验状态）
+changeLog: v2（回测后）：报警、断电级别增加 60s 关延时，抑制无回差造成的抖动；v3：关延时调为 180s
+tests:
+  - name: 超限、断电后回落，复电浓度以上保持断电
+    locations: {self: 采煤工作面回风隅角}
+    series: {self: "0.3x60, 1.2x60, 1.6x30, 1.2x30, 0.8x200"}
+    expect: ["60:报警", "120:断电", "360:正常"]
+  - name: 超限持续超过 5 分钟升级为紧急核查
+    locations: {self: 采煤工作面回风隅角}
+    series: {self: "0.3x30, 1.1x330, 0.5x200"}
+    expect: ["30:报警", "330:紧急核查", "360:报警", "540:正常"]
+  - name: 在报警浓度附近跳动只报一次（关延时防抖）
+    locations: {self: 采煤工作面回风巷}
+    series: {self: "0.5x30, 1.0~0.9x40, 0.5x200"}
+    expect: ["30:断电", "249:正常"]
+  - name: 标校期间的超限标为非真实报警
+    locations: {self: 采煤工作面回风隅角}
+    series: {self: "0.3x30, 2.0x60, 0.3x150"}
+    status: {self: "0x30, 4x60, 0x150"}
+    expect: ["30:非真实报警", "90:正常"]

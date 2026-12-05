@@ -1,0 +1,64 @@
+# 持续集成：每次推送与合并请求都构建并运行单元测试；冒烟测试启动仿真系统并执行代表性测评项
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 构建与单元测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: 构建并运行全部单元测试
+        run: mvn -B -ntp verify
+      - name: 上传测试报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: '**/target/surefire-reports/*.txt'
+
+  smoke:
+    name: 冒烟测试（启动仿真系统并测评）
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: 打包（依赖复制到 eval/target/lib）
+        run: mvn -B -ntp package -DskipTests
+      - name: 启动仿真系统（含仿真 I/O 站与用户管理）
+        run: |
+          HARDWARE=config/hw-dev.json bin/kj-system.sh start dev none
+          sleep 15
+      - name: 执行代表性测评项（就地断电、巡检周期、拆包健壮性、误码自恢复）
+        run: bin/kj-eval.sh --config config/mine-dev.json --items E1,E5,P1,E15 --out runtime/reports/ci-smoke.json --strict true
+      - name: 停止系统
+        if: always()
+        run: bin/kj-system.sh stop
+      - name: 上传测评报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-report
+          path: runtime/reports/ci-smoke.json

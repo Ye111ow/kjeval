@@ -1,0 +1,31 @@
+id: KB-DQ-003
+name: 割煤期间甲烷读数长时间不变（恒值）
+version: 2
+status: experimental
+type: 数据质量＋工况
+scope:
+  each: {kind: METHANE, locations: [采煤工作面回风隅角, 采煤工作面回风巷]}
+  roles: [shearer]
+params:
+  F: {value: 7200, unit: s, basis: 平台设定：数据分辨率只有 0.1%，低浓度长时间不变属正常（全量数据中回风隅角最长恒值达 39 小时，多在停产期间）；只在割煤时、且非零读数连续 2 小时不变才提示，待回测校准}
+levels:
+  - level: 提示
+    when: "self.flatFor >= $F and self.value > 0 and shearer.avg(10m) >= 0.5"
+rationale:
+  cause: 采煤机割煤期间读数连续 2 小时完全不变
+  consequence: 传感器可能卡死或数据被替换
+  action: 现场核查，与便携仪比对
+  responseTime: 当班
+references:
+  - {source: N2021A, clause: 第五部分（异常波动或长时间数据归零，恒值同属异常数据）}
+  - {source: ZHU2024, clause: 高值、突变、均值异常等统计指标可发现传感器掉线、故障等非致因异常}
+falsePositives:
+  - 低浓度且风量稳定时读数确实可能长时间不变
+changeLog: v2（回测后）：只用于回风隅角与回风巷（数据论文指出这两处浓度最高、最关键）；工作面测点浓度常年接近 0，归零或不变属正常
+tests:
+  - name: 割煤时 2 小时不变
+    locations: {self: 采煤工作面回风隅角}
+    series:
+      self: "0.3x7300"
+      shearer: "1x7300"
+    expect: ["7200:提示"]

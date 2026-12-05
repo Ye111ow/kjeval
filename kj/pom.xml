@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>cn.edu.cumt.kjeval</groupId>
+        <artifactId>kjeval</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>kj</artifactId>
+    <description>被测系统：仿真 KJ 煤矿安全监控系统（地面中心站主备、井下分站、私有帧协议、联网上传）</description>
+    <dependencies>
+        <dependency><groupId>cn.edu.cumt.kjeval</groupId><artifactId>common</artifactId></dependency>
+        <dependency><groupId>cn.edu.cumt.kjeval</groupId><artifactId>datasource</artifactId></dependency>
+        <!-- 中心站历史库：H2 嵌入式数据库（MPL 2.0 / EPL 1.0），JDBC 访问 -->
+        <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId></dependency>
+        <!-- 知识库规则文件为 YAML（Apache-2.0） -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-yaml</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+
+    </dependencies>
+</project>
+

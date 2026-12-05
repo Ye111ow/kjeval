@@ -1,0 +1,8 @@
+巷道巡检漫游所用材质贴图来自 ambientCG（https://ambientcg.com），按 CC0 1.0 通用公有领域许可发布，可自由使用、修改与分发。
+已缩放为 512×512，floor 降低了饱和度与亮度，coal、metal 提高了亮度。
+
+rock.jpg       Rock030      围岩（顶板、两帮）
+coal.jpg       Rock035      煤壁、掘进迎头
+shotcrete.jpg  Concrete036  锚喷支护面（半圆拱巷道）
+floor.jpg      Ground091    底板
+metal.jpg      Metal046B    钢材（支架、机架）

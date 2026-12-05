@@ -1,0 +1,28 @@
+id: KB-DQ-005
+name: 疑似标校伪数据（未置标校状态位）
+version: 1
+status: test
+type: 数据质量（伪数据识别）
+scope:
+  each: {kind: METHANE}
+levels:
+  - level: 提示
+    when: "self.calibSuspect(10m) >= 1 and self.calibrating(10m) < 1"
+rationale:
+  cause: 浓度阶跃上升到约 2%（标准气样浓度）并保持数次采样后回落，符合标校过程特征，但没有置标校状态位
+  consequence: 标校数据被当作真实超限上报，或真实超限被误当成标校
+  action: 核对调校记录；属标校的标注为非真实报警数据
+  responseTime: 当班
+references:
+  - {source: PAT674, clause: 权利要求（升幅>0.25、60次内峰值、峰后120次均值、M1−M2≥0.5、保持>3次、1.8<M1<2.2）}
+  - {source: N2021A, clause: 第三部分（及时正确标注传感器标校等非真实报警数据）}
+  - {source: XING2017, clause: 伪数据成因之一：调校}
+falsePositives:
+  - 真实涌出恰好升到 2% 左右后迅速回落（需结合调校记录确认）
+tests:
+  - name: 2% 标准气样通气约 40 秒后撤除
+    series: {self: "0.3x30, 2.0x40, 0.3x800"}
+    expect: ["210:提示", "810:正常"]
+  - name: 持续 2% 的真实超限不判为标校
+    series: {self: "0.3x30, 2.0x400"}
+    expect: []

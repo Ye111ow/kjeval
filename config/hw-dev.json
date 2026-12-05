@@ -1,0 +1,341 @@
+{
+  "profiles": [
+    {
+      "id": "IO-4AI2DO2DI",
+      "name": "4 路模拟量 / 2 路继电器输出 / 2 路开关量输入 I/O 模块（Modbus TCP）",
+      "category": "I/O 模块",
+      "vendor": "示例",
+      "model": "示例",
+      "signal": "4～20mA → Modbus（输入寄存器以 µA 计数）；开关量输出驱动断电器；开关量输入接馈电传感器（MT/T 1005 4.4.3 要求分站采集馈电状态）",
+      "basis": "MT/T 1005—2006（现 KA/T 1005）4.5.1.3：电流型信号 1～5mA 或 4～20mA；4.5.2.2：开关量信号电平；KSSJ/CJ15-2023：Modbus TCP 可直接接入矿山工业环网。断线、超量程判据按 NAMUR NE43：测量范围 3.8～20.5mA，低于 3.6mA 为故障信号（判断线），高于 20.5mA 判超量程；非煤炭标准规定",
+      "resources": [
+        {
+          "name": "AI1",
+          "table": "INPUT",
+          "offset": 0,
+          "type": "UINT16",
+          "unit": "%CH4",
+          "rawLow": 4000,
+          "rawHigh": 20000,
+          "engLow": 0,
+          "engHigh": 4,
+          "faultBelow": 3600,
+          "overAbove": 20500,
+          "desc": "模拟量输入 1：低浓度甲烷 0～4%CH4"
+        },
+        {
+          "name": "AI2",
+          "table": "INPUT",
+          "offset": 1,
+          "type": "UINT16",
+          "unit": "m/s",
+          "rawLow": 4000,
+          "rawHigh": 20000,
+          "engLow": -15,
+          "engHigh": 15,
+          "faultBelow": 3600,
+          "overAbove": 20500,
+          "desc": "模拟量输入 2：风速 -15～15m/s（双向）"
+        },
+        {
+          "name": "AI3",
+          "table": "INPUT",
+          "offset": 2,
+          "type": "UINT16",
+          "unit": "",
+          "rawLow": 4000,
+          "rawHigh": 20000,
+          "engLow": 0,
+          "engHigh": 100,
+          "faultBelow": 3600,
+          "overAbove": 20500,
+          "desc": "模拟量输入 3（备用）"
+        },
+        {
+          "name": "AI4",
+          "table": "INPUT",
+          "offset": 3,
+          "type": "UINT16",
+          "unit": "",
+          "rawLow": 4000,
+          "rawHigh": 20000,
+          "engLow": 0,
+          "engHigh": 100,
+          "faultBelow": 3600,
+          "overAbove": 20500,
+          "desc": "模拟量输入 4（备用）"
+        },
+        {
+          "name": "DO1",
+          "table": "COIL",
+          "offset": 0,
+          "type": "BOOL",
+          "access": "RW",
+          "desc": "继电器输出 1：1 供电 / 0 断电"
+        },
+        {
+          "name": "DO2",
+          "table": "COIL",
+          "offset": 1,
+          "type": "BOOL",
+          "access": "RW",
+          "desc": "继电器输出 2（备用）"
+        },
+        {
+          "name": "DI1",
+          "table": "DISCRETE",
+          "offset": 0,
+          "type": "BOOL",
+          "desc": "开关量输入 1：馈电状态（1 有电）"
+        },
+        {
+          "name": "DI2",
+          "table": "DISCRETE",
+          "offset": 1,
+          "type": "BOOL",
+          "desc": "开关量输入 2（备用）"
+        }
+      ]
+    },
+    {
+      "id": "FREQ-CONV",
+      "name": "频率型传感器信号转换器（Modbus RTU）",
+      "category": "协议转换网关",
+      "vendor": "示例",
+      "model": "示例",
+      "signal": "200～1000Hz 频率信号 → Modbus（保持寄存器，单位 Hz）",
+      "basis": "MT/T 1005—2006（现 KA/T 1005）4.5.1.2：频率型信号 200～1000Hz，正负脉宽均不小于 0.3ms；AQ 6201—2019 第5.8条：传感器至分站有线传输宜采用工业以太网、RS485、CAN",
+      "resources": [
+        {
+          "name": "F1",
+          "table": "HOLDING",
+          "offset": 0,
+          "type": "UINT16",
+          "unit": "%CH4",
+          "rawLow": 200,
+          "rawHigh": 1000,
+          "engLow": 0,
+          "engHigh": 4,
+          "faultBelow": 180,
+          "overAbove": 1020,
+          "desc": "频率输入 1：200～1000Hz 对应 0～4%CH4"
+        },
+        {
+          "name": "F2",
+          "table": "HOLDING",
+          "offset": 1,
+          "type": "UINT16",
+          "unit": "m/s",
+          "rawLow": 200,
+          "rawHigh": 1000,
+          "engLow": 0,
+          "engHigh": 15,
+          "faultBelow": 180,
+          "overAbove": 1020,
+          "desc": "频率输入 2：200～1000Hz 对应 0～15m/s"
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "id": "IO20-1",
+      "name": "一采区变电所 I/O 模块",
+      "profile": "IO-4AI2DO2DI",
+      "endpoint": "modbus-tcp://127.0.0.1:5602",
+      "unitId": 1,
+      "region": 20,
+      "pollMs": 500,
+      "timeoutMs": 800,
+      "ledger": {
+        "category": "I/O 模块",
+        "principle": "",
+        "vendor": "示例",
+        "model": "示例",
+        "serialNo": "示例-IO-0001",
+        "safetyCert": "（示例，待填）",
+        "exMark": "（地面试验台，不下井）",
+        "location": "一采区变电所",
+        "installedOn": "2026-11-01",
+        "lastCalibrated": "2026-11-01",
+        "state": "在用",
+        "keeper": "安全监控工"
+      }
+    }
+  ],
+  "points": [
+    {
+      "region": 20,
+      "point": "T5",
+      "source": "IO20-1.AI1"
+    },
+    {
+      "region": 20,
+      "point": "FS2",
+      "source": "IO20-1.AI2"
+    }
+  ],
+  "relays": [
+    {
+      "region": 20,
+      "relay": "K4",
+      "output": "IO20-1.DO1",
+      "feedback": "IO20-1.DI1"
+    }
+  ],
+  "simulators": [
+    {
+      "device": "IO20-1",
+      "feed": {
+        "AI1": "MM261",
+        "AI2": "AN311"
+      },
+      "follow": {
+        "DI1": "DO1"
+      },
+      "followMs": 1000
+    }
+  ],
+  "equipment": [
+    {
+      "id": "SEN-T0",
+      "name": "12301回风隅角甲烷传感器",
+      "region": 18,
+      "target": "T0",
+      "ledger": {
+        "category": "甲烷传感器",
+        "principle": "载体催化",
+        "vendor": "示例",
+        "model": "示例",
+        "serialNo": "示例-0018-T0",
+        "safetyCert": "（示例，待填）",
+        "exMark": "Ex ib I Mb",
+        "location": "12301采煤工作面回风隅角",
+        "installedOn": "2026-10-20",
+        "lastCalibrated": "2026-11-15",
+        "state": "在用",
+        "keeper": "安全监控工"
+      }
+    },
+    {
+      "id": "SEN-T2",
+      "name": "12301回风巷甲烷传感器",
+      "region": 18,
+      "target": "T2",
+      "ledger": {
+        "category": "甲烷传感器",
+        "principle": "激光",
+        "vendor": "示例",
+        "model": "示例",
+        "serialNo": "示例-0018-T2",
+        "safetyCert": "（示例，待填）",
+        "exMark": "Ex ib I Mb",
+        "location": "12301采煤工作面回风巷",
+        "installedOn": "2026-08-01",
+        "lastCalibrated": "2026-06-10",
+        "state": "在用",
+        "keeper": "安全监控工"
+      }
+    },
+    {
+      "id": "SEN-T3",
+      "name": "12302掘进工作面甲烷传感器",
+      "region": 19,
+      "target": "T3",
+      "ledger": {
+        "category": "甲烷传感器",
+        "principle": "载体催化",
+        "vendor": "示例",
+        "model": "示例",
+        "serialNo": "示例-0019-T3",
+        "safetyCert": "（示例，待填）",
+        "exMark": "Ex ib I Mb",
+        "location": "12302掘进工作面",
+        "installedOn": "2026-10-01",
+        "lastCalibrated": "2026-11-22",
+        "state": "在用",
+        "keeper": "安全监控工"
+      }
+    },
+    {
+      "id": "SEN-T5",
+      "name": "一采区回风巷甲烷传感器",
+      "region": 20,
+      "target": "T5",
+      "ledger": {
+        "category": "甲烷传感器",
+        "principle": "载体催化",
+        "vendor": "示例",
+        "model": "示例",
+        "serialNo": "示例-0020-T5",
+        "safetyCert": "（示例，待填）",
+        "exMark": "Ex ib I Mb",
+        "location": "一采区回风巷",
+        "installedOn": "2026-09-15",
+        "lastCalibrated": "2026-11-08",
+        "state": "在用",
+        "keeper": "安全监控工"
+      }
+    },
+    {
+      "id": "REL-K4",
+      "name": "一采区变电所馈出开关断电器",
+      "region": 20,
+      "target": "K4",
+      "ledger": {
+        "category": "断电控制器",
+        "principle": "",
+        "vendor": "示例",
+        "model": "示例",
+        "serialNo": "示例-0020-K4",
+        "safetyCert": "（示例，待填）",
+        "exMark": "Ex ib I Mb",
+        "location": "一采区变电所",
+        "installedOn": "2026-09-15",
+        "lastCalibrated": "2026-09-20",
+        "state": "在用",
+        "keeper": "机电维修工"
+      }
+    },
+    {
+      "id": "ST-03",
+      "name": "03号分站",
+      "region": 20,
+      "target": null,
+      "ledger": {
+        "category": "分站",
+        "principle": "",
+        "vendor": "示例",
+        "model": "示例",
+        "serialNo": "示例-ST-03",
+        "safetyCert": "（示例，待填）",
+        "exMark": "Ex ib I Mb",
+        "location": "一采区变电所",
+        "installedOn": "2026-09-15",
+        "lastCalibrated": "2026-09-15",
+        "state": "在用",
+        "keeper": "安全监控工"
+      }
+    },
+    {
+      "id": "SEN-SP1",
+      "name": "备用甲烷传感器 1",
+      "region": 0,
+      "target": null,
+      "ledger": {
+        "category": "甲烷传感器",
+        "principle": "载体催化",
+        "vendor": "示例",
+        "model": "示例",
+        "serialNo": "示例-SP-01",
+        "safetyCert": "（示例，待填）",
+        "exMark": "Ex ib I Mb",
+        "location": "仪器维修室",
+        "installedOn": "2026-11-01",
+        "lastCalibrated": "2026-11-20",
+        "state": "备用",
+        "keeper": "安全监控工"
+      }
+    }
+  ]
+}

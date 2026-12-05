@@ -1,0 +1,30 @@
+# 本体：位置类（设置地点）及沿风流的上游关系、角色（按“测点类型＋设置地点”在同一区域内找测点）、级别
+locations:
+  - {name: 进风巷, group: 采煤, upstream: []}
+  - {name: 采煤工作面, group: 采煤, upstream: [进风巷]}
+  - {name: 采煤工作面回风隅角, group: 采煤, upstream: [采煤工作面]}
+  - {name: 采煤工作面回风巷, group: 采煤, upstream: [采煤工作面回风隅角]}
+  - {name: 采煤机, group: 采煤, upstream: [], note: 设备位置，用于工况条件}
+  - {name: 掘进工作面, group: 掘进, upstream: []}
+  - {name: 掘进工作面回风流, group: 掘进, upstream: [掘进工作面]}
+  - {name: 采区回风巷, group: 回风, upstream: [采煤工作面回风巷, 掘进工作面回风流]}
+  - {name: 总回风巷, group: 回风, upstream: [采区回风巷]}
+  - {name: 带式输送机滚筒下风侧, group: 运输, upstream: []}
+  - {name: 机电硐室, group: 硐室, upstream: []}
+roles:
+  face: {kind: METHANE, location: 采煤工作面, desc: 采煤工作面甲烷}
+  corner: {kind: METHANE, location: 采煤工作面回风隅角, desc: 回风隅角甲烷}
+  return: {kind: METHANE, location: 采煤工作面回风巷, desc: 采煤工作面回风巷甲烷}
+  returnWind: {kind: WIND, location: 采煤工作面回风巷, desc: 回风巷风速}
+  returnCO: {kind: CO, location: 采煤工作面回风巷, desc: 回风巷一氧化碳}
+  shearer: {kind: EQUIPMENT, location: 采煤机, desc: 采煤机开停（1 为割煤）}
+  headFace: {kind: METHANE, location: 掘进工作面, desc: 掘进工作面甲烷}
+  headReturn: {kind: METHANE, location: 掘进工作面回风流, desc: 掘进回风流甲烷}
+  headReturnWind: {kind: WIND, location: 掘进工作面回风流, desc: 掘进回风流风速}
+  fan: {kind: FAN, location: 掘进工作面, desc: 局部通风机开停（1 为运转）}
+levels:
+  - {name: 提示, rank: 0, meaning: 数据质量或管理提示，不需要立即撤人}
+  - {name: 预警, rank: 1, meaning: 趋势或工况异常，加强监视、准备处置}
+  - {name: 报警, rank: 2, meaning: 达到规程报警条件，立即查明原因并处置}
+  - {name: 断电, rank: 3, meaning: 达到断电条件或突出报警，切断相关区域非本安电源}
+  - {name: 紧急核查, rank: 4, meaning: 监管要求立即派员现场核查的情形}

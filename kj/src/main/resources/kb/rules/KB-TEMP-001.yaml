@@ -1,0 +1,29 @@
+id: KB-TEMP-001
+name: 采掘工作面高温分级
+version: 1
+status: stable
+type: 分级阈值＋回差
+scope:
+  each: {kind: TEMP, locations: [采煤工作面, 掘进工作面]}
+params:
+  DB: {value: 0.4, unit: ℃, basis: ISA-18.2 推荐起点：温度信号死区取量程的 1%（量程 0～40℃）}
+levels:
+  - level: 预警
+    when: "self.value > 26"
+    clear: "self.value <= 26 - $DB"
+  - level: 报警
+    when: "self.value > 30"
+    clear: "self.value <= 30 - $DB"
+rationale:
+  cause: 采掘工作面空气温度超过 26℃ 或 30℃
+  consequence: 高温作业危害人员健康
+  action: 超过 26℃ 缩短超温地点工作人员的工作时间并给予高温保健待遇；超过 30℃ 停止作业
+  responseTime: 当班
+references:
+  - {source: GZ2025, clause: 第712条}
+  - {source: ISA182, clause: 死区推荐起点（温度 1%）}
+tests:
+  - name: 升温、降温各两级
+    locations: {self: 采煤工作面}
+    series: {self: "25x30, 27x30, 31x30, 26.8x30, 25x10"}
+    expect: ["30:预警", "60:报警", "90:预警", "120:正常"]

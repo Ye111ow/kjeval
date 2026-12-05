@@ -1,0 +1,14 @@
+# 条款语料清单，包含公开文件正文与标准条款索引摘要。
+# 切分时只用 start/end 标记截去网页导航与页脚。scheme：article＝按“第X条”切分（编/章/节作为标题路径）；
+# numbered＝按“5.7.4”式条号切分（一级章作为标题路径）；item＝按“一、”“二、”切分（通知类文件）。
+- {source: GZ2025, file: GZ2025.txt, scheme: article, start: "第一编 总 则", end: "相关稿件"}
+- {source: AQ6201P, file: AQ6201P-index.txt, scheme: numbered}
+- {source: AQ1029, file: AQ1029-index.txt, scheme: numbered}
+- {source: FT2019, file: FT2019.txt, scheme: article, start: "防治煤与瓦斯突出细则"}
+- {source: FMH2021, file: FMH2021.txt, scheme: article, start: "字体：【大 中 小】", end: "扫一扫在手机打开当前页"}
+- {source: N2021A, file: N2021A.txt, scheme: item, start: "字体：【大 中 小】", end: "扫一扫在手机打开当前页"}
+- {source: N2021B, file: N2021B.txt, scheme: item, start: "字体：【大 中 小】", end: "扫一扫在手机打开当前页"}
+- {source: N2022, file: N2022.txt, scheme: item, start: "字体：【大 中 小】", end: "扫一扫在手机打开当前页"}
+- {source: N2023, file: N2023.txt, scheme: item, start: "字体：【大 中 小】", end: "扫一扫在手机打开当前页"}
+- {source: N2026, file: N2026.txt, scheme: item, start: "字体：【大 中 小】", end: "扫一扫在手机打开当前页"}
+- {source: GZ2025, file: GZ2025_T19.txt, scheme: block}

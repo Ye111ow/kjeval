@@ -1,0 +1,26 @@
+id: KB-DQ-006
+name: 数据中断（无记录）
+version: 1
+status: test
+type: 通信与数据完整性
+scope:
+  each: {kind: METHANE}
+params:
+  G: {value: 60, unit: s, basis: 平台设定：大于 3 个巡检周期（2s）且等于 AQ 6201 报批稿第5.7.7条“系统故障时丢失信息的时间长度不大于 60s”的上限}
+levels:
+  - level: 提示
+    when: "self.gap(10m) >= $G"
+falsePositives:
+  - 夏令时切换造成的时间戳跳变（公开数据集按当地时间记录，2014-03-30 03:00 出现 1 小时“缺口”即属此类）
+rationale:
+  cause: 相邻采样间隔超过 60 秒
+  consequence: 联网数据缺失，期间的超限无法追溯
+  action: 查明通讯中断原因，记录并上报；检查分站断线续传
+  responseTime: 当班
+references:
+  - {source: AQ1029, clause: 9.3.5（通讯中断或无记录时必须查明原因）}
+  - {source: AQ6201P, clause: 5.7.7（系统发生故障时丢失信息的时间长度不大于60s）}
+tests:
+  - name: 中断 90 秒
+    series: {self: "0.3x30, skipx90, 0.3x30"}
+    expect: ["120:提示"]

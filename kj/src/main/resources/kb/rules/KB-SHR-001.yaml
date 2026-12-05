@@ -1,0 +1,40 @@
+id: KB-SHR-001
+name: 割煤期间回风隅角甲烷持续上升（工况相关）
+version: 1
+status: experimental
+type: 工况＋趋势
+scope:
+  each: {kind: METHANE, thresholds: true, locations: [采煤工作面回风隅角]}
+  roles: [shearer]
+params:
+  S: {value: 0.05, unit: "%/min", basis: 平台设定：5 分钟上升 0.25 个百分点以上；待回测校准}
+  F: {value: 0.6, unit: 倍报警浓度, basis: 平台设定：浓度达到报警浓度 60% 以上才提示}
+levels:
+  - level: 预警
+    when: "self.value >= $F * self.alarmTh and shearer.avg(5m) >= 0.5 and self.slope(5m) >= $S"
+    offDelay: 2m
+suppress: "self.calibrating(5m)"
+suppressNote: 标校
+rationale:
+  cause: 采煤机持续割煤，回风隅角甲烷随之持续上升
+  consequence: 开采速度与瓦斯涌出不匹配，可能很快超限
+  action: 降低割煤速度或暂停割煤，检查隅角瓦斯治理与风量
+  responseTime: 10 分钟内
+references:
+  - {source: ZHU2024, clause: 开采过快是瓦斯超限的直接原因之一}
+  - {source: KOZ2021, clause: 数据集同时记录采煤机电流与甲烷，可用于工况关联}
+falsePositives:
+  - 割煤刚开始时的正常涌出上升
+tests:
+  - name: 割煤时持续上升
+    locations: {self: 采煤工作面回风隅角}
+    series:
+      self: "0.3x300, 0.3->0.8x300, 0.8x300"
+      shearer: "1x900"
+    expect: ["480:预警", "870:正常"]
+  - name: 采煤机停机时同样的上升不提示（由趋势规则另行判断）
+    locations: {self: 采煤工作面回风隅角}
+    series:
+      self: "0.3x300, 0.3->0.8x300, 0.8x300"
+      shearer: "0x900"
+    expect: []

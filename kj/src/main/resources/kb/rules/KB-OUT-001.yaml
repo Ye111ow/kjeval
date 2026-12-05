@@ -1,0 +1,41 @@
+id: KB-OUT-001
+name: 煤与瓦斯突出报警（采煤工作面多测点组合）
+version: 1
+status: test
+type: 多测点组合
+scope:
+  roles: [face, corner, return, returnWind]
+params:
+  RISE: {value: 0.5, unit: "%/min", basis: 平台设定：报批稿只写“迅速升高”未给数值；取 0.5%/min（相当于 2 分钟上升 1 个百分点，远大于正常割煤涌出）；Qiu 2022 指出增长率是关键特征}
+  WINDK: {value: 0.9, unit: 倍, basis: 平台设定：“风速不低于正常值”中的正常值取该测点近 30 分钟均值，允许 10% 波动}
+levels:
+  - level: 断电
+    when: "(face.fault or face.slope(1m) >= $RISE or face.value >= 1.0) and (corner.fault or corner.slope(1m) >= $RISE or corner.value >= 1.0) and (return.slope(1m) >= $RISE or return.value >= 1.0) and returnWind.value >= $WINDK * returnWind.avg(30m)"
+    offDelay: 1m
+suppress: "face.calibrating(5m) or corner.calibrating(5m) or return.calibrating(5m)"
+suppressNote: 任一相关测点在标校
+rationale:
+  cause: 工作面、回风隅角、回风巷甲烷同时迅速升高或达到报警值，而回风风速不低于正常值（排除风量不足导致的升高）
+  consequence: 煤与瓦斯突出
+  action: 发出突出报警和断电闭锁信号，切断相关区域全部非本安电源，撤人
+  responseTime: 立即
+references:
+  - {source: AQ6201P, clause: 5.5.2.4 a）（采煤工作面煤与瓦斯突出报警）}
+  - {source: FT2019, clause: 第43条（实时监测瓦斯浓度、风量、风向突变判断突出）}
+falsePositives:
+  - 三个测点同时标校（已抑制）
+tests:
+  - name: 三处甲烷同时迅速升高、风速正常
+    series:
+      face: "0.2x1500, 0.2->1.2x60, 1.2x60"
+      corner: "0.3x1500, 0.3->1.3x60, 1.3x60"
+      return: "0.4x1500, 0.4->1.0x60, 1.0x60"
+      returnWind: "1.6x1620"
+    expect: ["1544:断电"]
+  - name: 风速降低时的升高不判为突出
+    series:
+      face: "0.2x1500, 0.2->0.9x60, 0.9x60"
+      corner: "0.3x1500, 0.3->0.95x60, 0.95x60"
+      return: "0.4x1500, 0.4->0.9x60, 0.9x60"
+      returnWind: "1.6x1500, 0.6x120"
+    expect: []

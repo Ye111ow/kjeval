@@ -1,0 +1,25 @@
+id: KB-DQ-004
+name: 单点跳变（尖峰）
+version: 1
+status: test
+type: 数据质量
+scope:
+  each: {kind: METHANE}
+params:
+  E: {value: 0.5, unit: "%CH4", basis: 平台设定：相邻采样突升（降）0.5 个百分点又立即回到原值，物理上不可能在 1 秒内发生}
+levels:
+  - level: 提示
+    when: "self.spike($E) >= 1"
+    offDelay: 1m
+rationale:
+  cause: 单个采样明显偏离前后两个采样
+  consequence: 多为电磁干扰或传输错误，若不识别会造成误报警
+  action: 标注为可疑数据，排查线路与干扰源
+  responseTime: 当班
+references:
+  - {source: XING2017, clause: 伪数据成因之一：电磁干扰}
+  - {source: YANG2025, clause: 瞬时脉冲类异常}
+tests:
+  - name: 单点尖峰
+    series: {self: "0.3x30, 1.5x1, 0.3x100"}
+    expect: ["31:提示", "92:正常"]

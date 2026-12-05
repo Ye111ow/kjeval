@@ -1,0 +1,36 @@
+id: KB-COR-001
+name: 回风隅角上升而下游回风巷不跟随（关联校验）
+version: 1
+status: experimental
+type: 多测点关联
+scope:
+  roles: [corner, return]
+params:
+  D: {value: 0.3, unit: "%CH4", basis: 平台设定：5 分钟内回风隅角上升 0.3 个百分点以上}
+levels:
+  - level: 提示
+    when: "corner.value >= 0.5 and corner.delta(5m) >= $D and return.delta(5m) <= 0"
+    onDelay: 2m
+suppress: "corner.calibrating(10m) or return.calibrating(10m)"
+suppressNote: 标校
+rationale:
+  cause: 沿风流的上游测点明显上升，而下游测点未随之变化
+  consequence: 可能是上游传感器受干扰或被遮挡，或下游传感器失效
+  action: 现场比对两个测点
+  responseTime: 当班
+references:
+  - {source: CHANG2023, clause: 沿风流相邻测点相关，可用于交叉校验传感器状态}
+  - {source: CHANG2024, clause: T0、T1、T2 时空滞后相关}
+falsePositives:
+  - 回风隅角局部积聚时下游被稀释，变化本来就小
+tests:
+  - name: 隅角上升、回风巷不变
+    series:
+      corner: "0.3x300, 0.3->0.8x120, 0.8x300"
+      return: "0.4x720"
+    expect: ["492:提示", "648:正常"]
+  - name: 回风巷随之上升时不提示
+    series:
+      corner: "0.3x300, 0.3->0.8x120, 0.8x300"
+      return: "0.4x330, 0.4->0.6x120, 0.6x270"
+    expect: []

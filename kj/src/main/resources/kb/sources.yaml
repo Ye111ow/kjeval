@@ -1,0 +1,103 @@
+# 出处库记录来源与核实级别。公开发布版对两份标准资料提供条款索引摘要。
+- id: GZ2025
+  title: 《煤矿安全规程》（2025年版）
+  docNo: 应急管理部令第17号
+  date: 2026-02-01 施行
+  url: https://www.gov.cn/gongbao/2025/issue_12326/202510/content_7043684.html
+  verify: 原文
+- id: AQ6201P
+  title: AQ 6201《煤矿安全监控系统通用技术要求》报批稿
+  docNo: 孙继平，《工矿自动化》2017(7)
+  date: 2017
+  url: http://www.gkzdh.cn/fileGKZDH/journal/article/gkzdh/2017/7/gkzdh-2017-7-1.html
+  verify: 摘要
+  note: 索引依据 2017 年报批稿。正式版 AQ 6201—2019 未保留报批稿中有关系统时钟误差的 5.7.17 条。
+- id: AQ1029
+  title: AQ 1029-2019《煤矿安全监控系统及检测仪器使用管理规范》
+  docNo: AQ 1029-2019
+  date: 2019
+  url: http://30100543.s21i.faiusr.com/61/ABUIABA9GAAg46qjpwYo8ajF7QI.pdf
+  verify: 摘要
+  note: 索引依据解读课件。标准正式版的条款以出版文本为准，供电时长等要求可能与课件版本有差异。
+- id: N2021A
+  title: 国家矿山安全监察局综合司《关于加强煤矿瓦斯超限等报警处置监督检查工作的通知》
+  date: 2021-04-13
+  url: https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/tzgg/202104/t20210413_383152.shtml
+  verify: 原文
+- id: N2021B
+  title: 国家矿山安全监察局《关于进一步落实煤矿瓦斯“零超限”目标管理的通知》
+  date: 2021-03-08
+  url: https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/tzgg/202103/t20210308_381029.shtml
+  verify: 原文
+- id: N2022
+  title: 国家矿山安全监察局《关于加强煤与瓦斯突出防治工作的通知》
+  date: 2022-04-15
+  url: https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/tzgg/202204/t20220415_411767.shtml
+  verify: 原文
+- id: N2023
+  title: 国家矿山安全监察局《关于进一步加强煤矿瓦斯防治工作的紧急通知》
+  docNo: 矿安〔2023〕21号
+  date: 2023-03-22
+  verify: 原文
+- id: N2026
+  title: 国家矿山安全监察局《关于进一步加强煤矿瓦斯防治工作的紧急通知》
+  date: 2026-05-24
+  verify: 原文
+- id: FT2019
+  title: 《防治煤与瓦斯突出细则》
+  date: 2019
+  url: https://www.gov.cn/xinwen/2019-08/21/5423024/files/ce6872178c794c5da07db1ad9476c326.pdf
+  verify: 原文
+- id: FMH2021
+  title: 《煤矿防灭火细则》
+  docNo: 矿安〔2021〕156号
+  date: 2021
+  url: https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/tzgg/202110/t20211028_401003.shtml
+  verify: 原文
+- id: AJ138
+  title: 安监总厅规划〔2016〕138号附件《数据采集标准—安全监测监控系统（试行）》
+  docNo: 安监总厅规划〔2016〕138号
+  date: 2016
+  verify: 原文
+- id: PAT674
+  title: 矿用瓦斯传感器监测数据中标校实验伪数据的识别方法（屈世甲、贺耀宜、邢呈呈等）
+  docNo: CN107100674B
+  date: 2017
+  url: https://patents.google.com/patent/CN107100674A/zh
+  verify: 专利
+- id: XING2017
+  title: 邢呈呈．煤矿安全监控系统异常数据分析检验方法．工矿自动化，2017(6)
+  docNo: DOI 10.13272/j.issn.1671-251x.2017.06.004
+  date: 2017
+  verify: 摘要
+- id: ZHU2024
+  title: 朱墨然．瓦斯超限预警技术研究及系统应用．能源与环保，2024,46(9):16-22
+  docNo: DOI 10.19389/j.cnki.1003-0506.2024.09.004
+  date: 2024
+  verify: 摘要
+- id: CHANG2024
+  title: Chang H, et al. Research on coal mine longwall face gas state analysis and safety warning strategy based on multi-sensor forecasting models. Sci Rep, 2024, 14:13795
+  docNo: DOI 10.1038/s41598-024-64181-7
+  date: 2024
+  verify: 原文
+- id: CHANG2023
+  title: Chang G, Chang H. Underground abnormal sensor condition detection based on gas monitoring data and deep learning image feature engineering. Heliyon, 2023, 9(11):e22026
+  docNo: DOI 10.1016/j.heliyon.2023.e22026
+  date: 2023
+  verify: 摘要
+- id: YANG2025
+  title: 杨宇琪等．煤矿传感器数据异常检测方法．工矿自动化，2025,51(12):10-15,26
+  docNo: DOI 10.13272/j.issn.1671-251x.2025070097
+  date: 2025
+  verify: 摘要
+- id: ISA182
+  title: ANSI/ISA-18.2 报警管理（据 Siemens《Alarm Management》白皮书 2021 转引）
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:234f1026-298f-49dc-8961-0c5223c38588/white-paper-alarm-management-2021-final.pdf
+  date: 2021
+  verify: 转述
+  note: 标准原文付费未读，死区、延时与 KPI 数值均转引自白皮书
+- id: KOZ2021
+  title: Kozielski M, Sikora M, Wróbel Ł. Data on methane concentration collected by underground coal mine sensors. Data in Brief, 2021, 39:107457
+  docNo: DOI 10.1016/j.dib.2021.107457
+  date: 2021
+  verify: 原文

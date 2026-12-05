@@ -1,0 +1,29 @@
+id: KB-TEMP-002
+name: 机电硐室高温分级
+version: 1
+status: stable
+type: 分级阈值＋回差
+scope:
+  each: {kind: TEMP, locations: [机电硐室]}
+params:
+  DB: {value: 0.4, unit: ℃, basis: ISA-18.2 推荐起点：温度信号死区取量程的 1%（量程 0～40℃）}
+levels:
+  - level: 预警
+    when: "self.value > 30"
+    clear: "self.value <= 30 - $DB"
+  - level: 报警
+    when: "self.value > 34"
+    clear: "self.value <= 34 - $DB"
+rationale:
+  cause: 机电设备硐室空气温度超过 30℃ 或 34℃
+  consequence: 设备过热与人员健康风险
+  action: 超过 30℃ 缩短工作时间；超过 34℃ 停止作业
+  responseTime: 当班
+references:
+  - {source: GZ2025, clause: 第712条}
+  - {source: AQ1029, clause: 7.7.3（机电硐室温度报警34℃）}
+tests:
+  - name: 超过 34℃
+    locations: {self: 机电硐室}
+    series: {self: "28x30, 35x30, 28x10"}
+    expect: ["30:报警", "60:正常"]

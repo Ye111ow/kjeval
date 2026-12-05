@@ -1,0 +1,32 @@
+id: KB-OUT-002
+name: 煤与瓦斯突出报警（掘进工作面多测点组合）
+version: 1
+status: test
+type: 多测点组合
+scope:
+  roles: [headFace, headReturn, headReturnWind]
+params:
+  RISE: {value: 0.5, unit: "%/min", basis: 同 KB-OUT-001}
+  WINDK: {value: 0.9, unit: 倍, basis: 同 KB-OUT-001}
+levels:
+  - level: 断电
+    when: "(headFace.fault or headFace.slope(1m) >= $RISE or headFace.value >= 1.0) and (headReturn.slope(1m) >= $RISE or headReturn.value >= 1.0) and headReturnWind.value >= $WINDK * headReturnWind.avg(30m)"
+    offDelay: 1m
+suppress: "headFace.calibrating(5m) or headReturn.calibrating(5m)"
+suppressNote: 相关测点在标校
+rationale:
+  cause: 掘进工作面与回风流甲烷同时迅速升高或达到报警值，回风流风速不低于正常值
+  consequence: 煤与瓦斯突出
+  action: 发出突出报警和断电闭锁信号，切断相关区域全部非本安电源，撤人
+  responseTime: 立即
+references:
+  - {source: AQ6201P, clause: 5.5.2.3 a）（掘进工作面煤与瓦斯突出报警）}
+falsePositives:
+  - 掘进放炮后的瓦斯涌出（Qiu 2022：爆破是主要正常扰动；本矿配置若有放炮信号应作为抑制条件）
+tests:
+  - name: 掘进面与回风流同时迅速升高
+    series:
+      headFace: "0.2x1500, 0.2->1.2x60, 1.2x30"
+      headReturn: "0.3x1500, 0.3->1.1x60, 1.1x30"
+      headReturnWind: "0.8x1590"
+    expect: ["1535:断电"]

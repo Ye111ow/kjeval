@@ -1,0 +1,24 @@
+id: KB-CO-002
+name: 带式输送机滚筒下风侧一氧化碳报警
+version: 1
+status: stable
+type: 按设置地点的阈值
+scope:
+  each: {kind: CO, locations: [带式输送机滚筒下风侧]}
+levels:
+  - level: 报警
+    when: "self.value >= 10"
+    clear: "self.value < 10"
+rationale:
+  cause: 带式输送机滚筒下风侧 CO 达到 0.001%（10ppm）
+  consequence: 输送带摩擦起火的早期征兆
+  action: 立即查明原因，检查滚筒与输送带
+  responseTime: 立即
+references:
+  - {source: GZ2025, clause: 第541条（带式输送机滚筒下风侧10～20m处CO报警浓度≥0.001%）}
+  - {source: AQ1029, clause: 7.1.5（课件转录为0.0024%、10～15m，与规程不一致，以规程为准）}
+tests:
+  - name: 达到 10ppm
+    locations: {self: 带式输送机滚筒下风侧}
+    series: {self: "3x30, 12x30, 3x10"}
+    expect: ["30:报警", "60:正常"]

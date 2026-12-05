@@ -1,0 +1,31 @@
+id: KB-CO-001
+name: 一氧化碳报警与持续超限
+version: 1
+status: stable
+type: 分级阈值＋持续时间
+scope:
+  each: {kind: CO, thresholds: true}
+levels:
+  - level: 报警
+    when: "self.value >= self.alarmTh"
+    clear: "self.value < self.alarmTh"
+  - level: 紧急核查
+    when: "self.value > 24"
+    clear: "self.value <= 24"
+    onDelay: 30m
+suppress: "self.calibrating(2m)"
+suppressNote: 标校
+rationale:
+  cause: CO 达到报警浓度 24ppm；超过 24ppm 且持续 30 分钟以上
+  consequence: 可能有煤炭自燃、火灾或爆破炮烟
+  action: 立即查明原因；持续 30 分钟以上的须派员现场核查，加大监测频次
+  responseTime: 立即
+references:
+  - {source: GZ2025, clause: 第541条（回风巷等处CO报警浓度≥0.0024%）}
+  - {source: FMH2021, clause: 第59条（五）（监控系统出现CO报警时必须立即查明原因）}
+  - {source: N2021A, clause: 第五部分（一氧化碳浓度超过24ppm且时长超过30分钟的立即派员现场核查）}
+tests:
+  - name: 报警后持续 30 分钟
+    series: {self: "5x60, 30x1900, 5x10"}
+    locations: {self: 采煤工作面回风巷}
+    expect: ["60:报警", "1860:紧急核查", "1960:正常"]

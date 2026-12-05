@@ -1,0 +1,29 @@
+id: KB-FAN-001
+name: 局部通风机停风与局扇闭锁
+version: 1
+status: stable
+type: 设备状态＋甲烷组合
+scope:
+  roles: [fan, headFace]
+levels:
+  - level: 断电
+    when: "fan.value < 0.5"
+    clear: "fan.value >= 0.5"
+  - level: 紧急核查
+    when: "fan.value < 0.5 and headFace.value > 3.0"
+    clear: "headFace.value < 1.5"
+rationale:
+  cause: 局部通风机停转（风电闭锁）；停转期间掘进工作面甲烷超过 3.0% 时须闭锁局扇，降到 1.5% 以下才能解锁
+  consequence: 停风区瓦斯积聚；高瓦斯时直接启动局扇会把高浓度瓦斯排入回风，引发事故
+  action: 切断停风区非本安电源并撤人；高瓦斯时闭锁局扇，按规程第197条排放瓦斯后人工开启
+  responseTime: 立即
+references:
+  - {source: GZ2025, clause: 第183条（七）、第184条（局扇风电闭锁、停风撤人断电）}
+  - {source: AQ6201P, clause: 5.5.2.2 e）（局扇停且甲烷>3.0%闭锁局扇，<1.5%自动解锁）}
+  - {source: GZ2025, clause: 第197条（恢复局扇的条件）}
+tests:
+  - name: 停风→高瓦斯闭锁→降至 1.5% 以下解锁→恢复通风
+    series:
+      fan: "1x30, 0x120, 1x30"
+      headFace: "0.3x60, 3.2x30, 1.4x60, 0.3x30"
+    expect: ["30:断电", "60:紧急核查", "90:断电", "150:正常"]

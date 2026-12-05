@@ -1,0 +1,301 @@
+{
+  "data" : "methane_data.zip",
+  "period" : "2014-03-02T00:00 ～ 2014-06-16T12:32:09",
+  "days" : 106.52232638888889,
+  "rows" : 9199930,
+  "rules" : [ {
+    "ruleId" : "KB-CH4-001",
+    "name" : "甲烷分级（报警—断电—超限持续）",
+    "status" : "stable",
+    "alerts" : 1095,
+    "perDay" : 10.279535165261064,
+    "chattering" : 113,
+    "fleeting" : 0,
+    "activeHours" : 155.2111111111111,
+    "byMaxLevel" : {
+      "报警" : 530,
+      "断电" : 503,
+      "紧急核查" : 62
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-04T08:46:10 持续 258s 最高 断电；区域19 self=T3：self.value=1.4，self.alarmTh=1", "2014-03-04T08:49:20 持续 262s 最高 断电；区域18 self=T0：self.value=1.3，self.alarmTh=1", "2014-03-04T08:52:50 持续 266s 最高 断电；区域18 self=T2：self.value=1.2，self.cutTh=1", "2014-03-05T09:23:14 持续 274s 最高 断电；区域18 self=T1：self.value=1.1，self.alarmTh=1", "2014-03-05T09:29:20 持续 252s 最高 断电；区域19 self=T4：self.value=1.5，self.cutTh=1", "2014-03-05T09:29:20 持续 252s 最高 断电；区域20 self=T5：self.value=1.5，self.cutTh=1", "2014-03-08T10:05:39 持续 240s 最高 报警；区域19 self=T3：self.value=1，self.alarmTh=1", "2014-03-08T10:18:51 持续 220s 最高 报警；区域19 self=T3：self.value=1，self.alarmTh=1", "2014-03-11T05:34:15 持续 514s 最高 报警；区域19 self=T3：self.value=1，self.alarmTh=1", "2014-03-11T06:32:59 持续 186s 最高 报警；区域18 self=T0：self.value=1，self.alarmTh=1", "2014-03-11T06:36:29 持续 352s 最高 报警；区域18 self=T0：self.value=1，self.alarmTh=1", "2014-03-11T06:41:35 持续 186s 最高 报警；区域19 self=T3：self.value=1，self.alarmTh=1" ]
+  }, {
+    "ruleId" : "KB-CH4-002",
+    "name" : "甲烷浓度超过 3%",
+    "status" : "stable",
+    "alerts" : 33,
+    "perDay" : 0.3097942104599225,
+    "chattering" : 6,
+    "fleeting" : 18,
+    "activeHours" : 0.43194444444444446,
+    "byMaxLevel" : {
+      "紧急核查" : 33
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-04T08:47:24 持续 2s 最高 紧急核查；区域19 self=T3：self.value=4", "2014-03-04T08:50:36 持续 2s 最高 紧急核查；区域18 self=T0：self.value=4", "2014-03-04T08:53:32 持续 42s 最高 紧急核查；区域18 self=T2：self.value=4", "2014-03-05T09:24:08 持续 38s 最高 紧急核查；区域18 self=T1：self.value=4", "2014-03-05T09:30:04 持续 26s 最高 紧急核查；区域19 self=T4：self.value=4", "2014-03-05T09:30:04 持续 26s 最高 紧急核查；区域20 self=T5：self.value=4", "2014-04-02T10:02:25 持续 2s 最高 紧急核查；区域19 self=T4：self.value=4", "2014-04-02T10:02:25 持续 2s 最高 紧急核查；区域20 self=T5：self.value=4", "2014-04-02T10:04:43 持续 2s 最高 紧急核查；区域18 self=T1：self.value=4", "2014-04-03T09:03:41 持续 30s 最高 紧急核查；区域18 self=T2：self.value=4", "2014-04-03T09:07:37 持续 2s 最高 紧急核查；区域18 self=T0：self.value=4", "2014-04-03T09:10:53 持续 2s 最高 紧急核查；区域19 self=T3：self.value=4" ]
+  }, {
+    "ruleId" : "KB-CH4-003",
+    "name" : "甲烷上升趋势预警（预计到达报警浓度）",
+    "status" : "test",
+    "alerts" : 1748,
+    "perDay" : 16.40970545102862,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 87.03472222222223,
+    "byMaxLevel" : {
+      "预警" : 1748
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-08T05:35:54 持续 233s 最高 预警；区域19 self=T3：self.value=0.8，self.alarmTh=1，self.slope(300)=0.049，self.timeTo(self.alarmTh,300)=246.027", "2014-03-08T06:48:30 持续 166s 最高 预警；区域19 self=T3：self.value=0.8，self.alarmTh=1，self.slope(300)=0.059，self.timeTo(self.alarmTh,300)=204.247", "2014-03-08T09:50 持续 253s 最高 预警；区域19 self=T3：self.value=0.9，self.alarmTh=1，self.slope(300)=0.03，self.timeTo(self.alarmTh,300)=198.771", "2014-03-10T15:35:24 持续 217s 最高 预警；区域18 self=T0：self.value=0.8，self.alarmTh=1，self.slope(300)=0.094，self.timeTo(self.alarmTh,300)=127.239", "2014-03-10T16:34:44 持续 92s 最高 预警；区域18 self=T0：self.value=0.7，self.alarmTh=1，self.slope(300)=0.033，self.timeTo(self.alarmTh,300)=537.458", "2014-03-10T19:07:50 持续 245s 最高 预警；区域18 self=T0：self.value=0.8，self.alarmTh=1，self.slope(300)=0.044，self.timeTo(self.alarmTh,300)=270.703", "2014-03-11T05:34:38 持续 243s 最高 预警；区域19 self=T3：self.value=1.1，self.alarmTh=1，self.slope(300)=0.077，self.timeTo(self.alarmTh,300)=0", "2014-03-11T06:42:25 持续 140s 最高 预警；区域18 self=T0：self.value=0.7，self.alarmTh=1，self.slope(300)=0.049，self.timeTo(self.alarmTh,300)=370.746", "2014-03-11T06:40:47 持续 273s 最高 预警；区域19 self=T3：self.value=0.8，self.alarmTh=1，self.slope(300)=0.056，self.timeTo(self.alarmTh,300)=216.022", "2014-03-11T08:09:46 持续 180s 最高 预警；区域19 self=T3：self.value=0.7，self.alarmTh=1，self.slope(300)=0.031，self.timeTo(self.alarmTh,300)=588.947", "2014-03-11T08:47:40 持续 197s 最高 预警；区域19 self=T3：self.value=0.8，self.alarmTh=1，self.slope(300)=0.116，self.timeTo(self.alarmTh,300)=103.814", "2014-03-11T09:19:02 持续 68s 最高 预警；区域18 self=T0：self.value=1.6，self.alarmTh=1，self.slope(300)=0.186，self.timeTo(self.alarmTh,300)=0" ]
+  }, {
+    "ruleId" : "KB-CH4-004",
+    "name" : "瓦斯忽大忽小（异常波动）",
+    "status" : "test",
+    "alerts" : 923,
+    "perDay" : 8.66485018953056,
+    "chattering" : 81,
+    "fleeting" : 0,
+    "activeHours" : 72.08527777777778,
+    "byMaxLevel" : {
+      "报警" : 923
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-04T08:46:40 持续 240s 最高 报警；区域19 self=T3：self.range(120)=2.2，self.reversals(120,0.25)=2", "2014-03-04T08:49:54 持续 250s 最高 报警；区域18 self=T0：self.range(120)=2.2，self.reversals(120,0.25)=2", "2014-03-04T08:53:20 持续 252s 最高 报警；区域18 self=T2：self.range(120)=2.2，self.reversals(120,0.25)=2", "2014-03-05T09:24:08 持续 222s 最高 报警；区域18 self=T1：self.range(120)=4，self.reversals(120,0.25)=2", "2014-03-05T09:30:04 持续 226s 最高 报警；区域19 self=T4：self.range(120)=4，self.reversals(120,0.25)=2", "2014-03-05T09:30:04 持续 226s 最高 报警；区域20 self=T5：self.range(120)=4，self.reversals(120,0.25)=2", "2014-03-07T02:54:21 持续 304s 最高 报警；区域19 self=T3：self.range(120)=0.3，self.reversals(120,0.25)=2", "2014-03-07T03:00:31 持续 140s 最高 报警；区域19 self=T3：self.range(120)=0.3，self.reversals(120,0.25)=2", "2014-03-07T03:04:09 持续 192s 最高 报警；区域19 self=T3：self.range(120)=0.4，self.reversals(120,0.25)=2", "2014-03-07T03:36:55 持续 238s 最高 报警；区域19 self=T3：self.range(120)=0.4，self.reversals(120,0.25)=2", "2014-03-07T03:43:23 持续 192s 最高 报警；区域19 self=T3：self.range(120)=0.3，self.reversals(120,0.25)=2", "2014-03-07T10:14:11 持续 132s 最高 报警；区域19 self=T3：self.range(120)=0.3，self.reversals(120,0.25)=2" ]
+  }, {
+    "ruleId" : "KB-CO-001",
+    "name" : "一氧化碳报警与持续超限",
+    "status" : "stable",
+    "alerts" : 0,
+    "perDay" : 0.0,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 0.0,
+    "byMaxLevel" : { },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ ]
+  }, {
+    "ruleId" : "KB-CO-002",
+    "name" : "带式输送机滚筒下风侧一氧化碳报警",
+    "status" : "stable",
+    "alerts" : 0,
+    "perDay" : 0.0,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 0.0,
+    "byMaxLevel" : { },
+    "annotated" : 0,
+    "note" : "演示矿井中没有可绑定的测点（或数据集中没有该量），未参与回测",
+    "examples" : [ ]
+  }, {
+    "ruleId" : "KB-COR-001",
+    "name" : "回风隅角上升而下游回风巷不跟随（关联校验）",
+    "status" : "experimental",
+    "alerts" : 6,
+    "perDay" : 0.05632622008362227,
+    "chattering" : 0,
+    "fleeting" : 1,
+    "activeHours" : 0.11888888888888889,
+    "byMaxLevel" : {
+      "提示" : 6
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-26T08:41:33 持续 64s 最高 提示；区域18 corner=T0 return=T2：corner.value=1，corner.delta(300)=0.8，return.delta(300)=-0.2", "2014-04-05T07:57 持续 148s 最高 提示；区域18 corner=T0 return=T2：corner.value=0.6，corner.delta(300)=0.3，return.delta(300)=0", "2014-04-11T02:15:04 持续 184s 最高 提示；区域18 corner=T0 return=T2：corner.value=1.3，corner.delta(300)=0.7，return.delta(300)=0", "2014-04-11T06:31:51 持续 20s 最高 提示；区域18 corner=T0 return=T2：corner.value=0.8，corner.delta(300)=0.3，return.delta(300)=0", "2014-04-11T12:41:58 持续 10s 最高 提示；区域18 corner=T0 return=T2：corner.value=1.2，corner.delta(300)=0.4，return.delta(300)=-0.2", "2014-05-13T06:33:16 持续 2s 最高 提示；区域18 corner=T0 return=T2：corner.value=0.9，corner.delta(300)=0.3，return.delta(300)=0" ]
+  }, {
+    "ruleId" : "KB-DQ-001",
+    "name" : "传感器故障或超量程",
+    "status" : "stable",
+    "alerts" : 171,
+    "perDay" : 1.6052972723832348,
+    "chattering" : 5,
+    "fleeting" : 0,
+    "activeHours" : 259.9813888888889,
+    "byMaxLevel" : {
+      "提示" : 171
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-04T08:47 持续 624s 最高 提示；区域19 self=T3：self.fault=1，self.overRange=1", "2014-03-04T08:50:04 持续 632s 最高 提示；区域18 self=T0：self.fault=1，self.overRange=1", "2014-03-04T08:53:34 持续 638s 最高 提示；区域18 self=T2：self.fault=1，self.overRange=1", "2014-03-05T09:24:10 持续 634s 最高 提示；区域18 self=T1：self.fault=1，self.overRange=1", "2014-03-05T09:30:06 持续 624s 最高 提示；区域19 self=T4：self.fault=1，self.overRange=1", "2014-03-05T09:30:06 持续 624s 最高 提示；区域20 self=T5：self.fault=1，self.overRange=1", "2014-03-23T07:17:36 持续 602s 最高 提示；区域18 self=T0：self.fault=1，self.overRange=1", "2014-03-23T07:47 持续 604s 最高 提示；区域18 self=T0：self.fault=1，self.overRange=1", "2014-03-23T07:59:22 持续 12142s 最高 提示；区域18 self=T0：self.fault=1，self.overRange=1", "2014-03-23T19:30:20 持续 38277s 最高 提示；区域18 self=T0：self.fault=1，self.overRange=1", "2014-03-24T06:32:41 持续 4134s 最高 提示；区域18 self=T0：self.fault=1，self.overRange=1", "2014-03-24T18:53:12 持续 1526s 最高 提示；区域18 self=T0：self.fault=1，self.overRange=1" ]
+  }, {
+    "ruleId" : "KB-DQ-002",
+    "name" : "割煤期间甲烷长时间归零",
+    "status" : "test",
+    "alerts" : 15,
+    "perDay" : 0.14081555020905567,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 2.370277777777778,
+    "byMaxLevel" : {
+      "提示" : 15
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-04-17T20:43:19 持续 1257s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=36453，shearer.avg(600)=0.501", "2014-04-17T21:42:24 持续 397s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=39998，shearer.avg(600)=0.501", "2014-04-17T22:05:11 持续 375s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=41365，shearer.avg(600)=0.501", "2014-04-17T23:33:21 持续 113s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=46655，shearer.avg(600)=0.501", "2014-04-17T23:55:31 持续 450s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=47985，shearer.avg(600)=0.501", "2014-04-18T00:43:29 持续 727s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=50863，shearer.avg(600)=0.501", "2014-04-18T01:05:21 持续 715s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=52175，shearer.avg(600)=0.501", "2014-04-18T02:00:08 持续 240s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=55462，shearer.avg(600)=0.501", "2014-04-18T03:30:16 持续 2641s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=4300，shearer.avg(600)=0.501", "2014-04-18T22:26:31 持续 173s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=2721，shearer.avg(600)=0.501", "2014-04-19T04:58:51 持续 80s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=1800，shearer.avg(600)=0.632", "2014-04-19T05:41:52 持续 58s 最高 提示；区域18 self=T0 shearer=KT1：self.zeroFor=1989，shearer.avg(600)=0.501" ]
+  }, {
+    "ruleId" : "KB-DQ-003",
+    "name" : "割煤期间甲烷读数长时间不变（恒值）",
+    "status" : "experimental",
+    "alerts" : 28,
+    "perDay" : 0.2628556937235706,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 6.728055555555556,
+    "byMaxLevel" : {
+      "提示" : 28
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-03T16:11:57 持续 546s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=23108，self.value=0.1，shearer.avg(600)=0.501", "2014-03-12T02:00:39 持续 296s 最高 提示；区域18 self=T2 shearer=KT1：self.flatFor=18692，self.value=0.2，shearer.avg(600)=0.501", "2014-03-12T02:07:06 持续 888s 最高 提示；区域18 self=T2 shearer=KT1：self.flatFor=19079，self.value=0.2，shearer.avg(600)=0.501", "2014-03-14T10:37:26 持续 2504s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=9195，self.value=0.2，shearer.avg(600)=0.501", "2014-03-14T12:05:40 持续 322s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=14489，self.value=0.2，shearer.avg(600)=0.501", "2014-03-14T12:16:10 持续 1283s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=15119，self.value=0.2，shearer.avg(600)=0.501", "2014-03-14T15:46:13 持续 766s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=27722，self.value=0.2，shearer.avg(600)=0.501", "2014-03-26T15:54:45 持续 105s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=7783，self.value=0.2，shearer.avg(600)=0.501", "2014-04-01T14:51:05 持续 774s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=12211，self.value=0.1，shearer.avg(600)=0.501", "2014-04-02T01:27:46 持续 875s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=7200，self.value=0.1，shearer.avg(600)=0.937", "2014-04-03T14:48:55 持续 1392s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=10562，self.value=0.2，shearer.avg(600)=0.501", "2014-04-03T15:27:48 持续 1037s 最高 提示；区域18 self=T0 shearer=KT1：self.flatFor=12895，self.value=0.2，shearer.avg(600)=0.501" ]
+  }, {
+    "ruleId" : "KB-DQ-004",
+    "name" : "单点跳变（尖峰）",
+    "status" : "test",
+    "alerts" : 0,
+    "perDay" : 0.0,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 0.0,
+    "byMaxLevel" : { },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ ]
+  }, {
+    "ruleId" : "KB-DQ-005",
+    "name" : "疑似标校伪数据（未置标校状态位）",
+    "status" : "test",
+    "alerts" : 5,
+    "perDay" : 0.046938516736351896,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 0.8863888888888889,
+    "byMaxLevel" : {
+      "提示" : 5
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-11T08:05:04 持续 601s 最高 提示；区域19 self=T3：self.calibSuspect(600)=1，self.calibrating(600)=0", "2014-03-28T19:21:25 持续 601s 最高 提示；区域19 self=T3：self.calibSuspect(600)=1，self.calibrating(600)=0", "2014-05-23T06:31:31 持续 601s 最高 提示；区域19 self=T3：self.calibSuspect(600)=1，self.calibrating(600)=0", "2014-06-12T22:50:59 持续 601s 最高 提示；区域19 self=T3：self.calibSuspect(600)=1，self.calibrating(600)=0", "2014-06-12T23:03:59 持续 787s 最高 提示；区域19 self=T3：self.calibSuspect(600)=1，self.calibrating(600)=0" ]
+  }, {
+    "ruleId" : "KB-DQ-006",
+    "name" : "数据中断（无记录）",
+    "status" : "test",
+    "alerts" : 6,
+    "perDay" : 0.05632622008362227,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 1.0016666666666667,
+    "byMaxLevel" : {
+      "提示" : 6
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-30T03:00 持续 601s 最高 提示；区域18 self=T0：self.gap(600)=3601", "2014-03-30T03:00 持续 601s 最高 提示；区域18 self=T1：self.gap(600)=3601", "2014-03-30T03:00 持续 601s 最高 提示；区域18 self=T2：self.gap(600)=3601", "2014-03-30T03:00 持续 601s 最高 提示；区域19 self=T3：self.gap(600)=3601", "2014-03-30T03:00 持续 601s 最高 提示；区域19 self=T4：self.gap(600)=3601", "2014-03-30T03:00 持续 601s 最高 提示；区域20 self=T5：self.gap(600)=3601" ]
+  }, {
+    "ruleId" : "KB-FAN-001",
+    "name" : "局部通风机停风与局扇闭锁",
+    "status" : "stable",
+    "alerts" : 0,
+    "perDay" : 0.0,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 0.0,
+    "byMaxLevel" : { },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ ]
+  }, {
+    "ruleId" : "KB-OUT-001",
+    "name" : "煤与瓦斯突出报警（采煤工作面多测点组合）",
+    "status" : "test",
+    "alerts" : 2,
+    "perDay" : 0.018775406694540756,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 0.05277777777777778,
+    "byMaxLevel" : {
+      "断电" : 2
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-04-18T11:18:12 持续 62s 最高 断电；区域18 face=T1 corner=T0 return=T2 returnWind=FS1：face.fault=0，face.slope(60)=-0.002，face.value=1，corner.fault=1，corner.slope(60)=无数据，corner.value=无数据，return.slope(60)=0.097，return.value=1，returnWind.value=1.6，returnWind.avg(1800)=1.571", "2014-04-26T13:15:59 持续 128s 最高 断电；区域18 face=T1 corner=T0 return=T2 returnWind=FS1：face.fault=0，face.slope(60)=0.683，face.value=2.4，corner.fault=0，corner.slope(60)=0.127，corner.value=1.1，return.slope(60)=0.423，return.value=1.1，returnWind.value=0.8，returnWind.avg(1800)=0.857" ]
+  }, {
+    "ruleId" : "KB-OUT-002",
+    "name" : "煤与瓦斯突出报警（掘进工作面多测点组合）",
+    "status" : "test",
+    "alerts" : 0,
+    "perDay" : 0.0,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 0.0,
+    "byMaxLevel" : { },
+    "annotated" : 0,
+    "note" : "演示矿井中没有可绑定的测点（或数据集中没有该量），未参与回测",
+    "examples" : [ ]
+  }, {
+    "ruleId" : "KB-SHR-001",
+    "name" : "割煤期间回风隅角甲烷持续上升（工况相关）",
+    "status" : "experimental",
+    "alerts" : 106,
+    "perDay" : 0.9950965548106602,
+    "chattering" : 1,
+    "fleeting" : 0,
+    "activeHours" : 5.769444444444445,
+    "byMaxLevel" : {
+      "预警" : 106
+    },
+    "annotated" : 0,
+    "note" : "",
+    "examples" : [ "2014-03-05T06:56:07 持续 179s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.797，self.slope(300)=0.05", "2014-03-05T19:17 持续 143s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.575，self.slope(300)=0.051", "2014-03-06T16:31 持续 132s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.525，self.slope(300)=0.05", "2014-03-06T17:30:04 持续 196s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.591，self.slope(300)=0.05", "2014-03-06T18:47:54 持续 243s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.907，self.slope(300)=0.05", "2014-03-08T02:49:05 持续 130s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.555，self.slope(300)=0.05", "2014-03-08T06:09:13 持续 142s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.844，self.slope(300)=0.05", "2014-03-10T15:34:16 持续 299s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.7，self.alarmTh=1，shearer.avg(300)=0.947，self.slope(300)=0.051", "2014-03-10T19:06:12 持续 382s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.96，self.slope(300)=0.05", "2014-03-11T06:41:37 持续 204s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.7，self.alarmTh=1，shearer.avg(300)=0.827，self.slope(300)=0.051", "2014-03-11T15:40:23 持续 157s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.502，self.slope(300)=0.085", "2014-03-11T15:48:46 持续 132s 最高 预警；区域18 self=T0 shearer=KT1：self.value=0.6，self.alarmTh=1，shearer.avg(300)=0.997，self.slope(300)=0.05" ]
+  }, {
+    "ruleId" : "KB-TEMP-001",
+    "name" : "采掘工作面高温分级",
+    "status" : "stable",
+    "alerts" : 0,
+    "perDay" : 0.0,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 0.0,
+    "byMaxLevel" : { },
+    "annotated" : 0,
+    "note" : "演示矿井中没有可绑定的测点（或数据集中没有该量），未参与回测",
+    "examples" : [ ]
+  }, {
+    "ruleId" : "KB-TEMP-002",
+    "name" : "机电硐室高温分级",
+    "status" : "stable",
+    "alerts" : 0,
+    "perDay" : 0.0,
+    "chattering" : 0,
+    "fleeting" : 0,
+    "activeHours" : 0.0,
+    "byMaxLevel" : { },
+    "annotated" : 0,
+    "note" : "演示矿井中没有可绑定的测点（或数据集中没有该量），未参与回测",
+    "examples" : [ ]
+  } ],
+  "totalAlerts" : 4138,
+  "alertsPer10MinAvg" : 0.2697522816166884,
+  "alertsPer10MinMax" : 21,
+  "floodPercent" : 0.03259452411994785,
+  "top10Percent" : 99.83083615273078,
+  "levelShare" : {
+    "报警" : 1453,
+    "提示" : 231,
+    "断电" : 505,
+    "紧急核查" : 95,
+    "预警" : 1854
+  },
+  "peakWindow" : "2014-04-26T13:00 起 10 分钟",
+  "peakRules" : {
+    "KB-CH4-001" : 4,
+    "KB-CH4-002" : 8,
+    "KB-CH4-003" : 5,
+    "KB-CH4-004" : 2,
+    "KB-DQ-001" : 2
+  },
+  "method" : [ "测点映射同演示矿井：区域18 T0=MM263、T1=MM262、T2=MM256、FS1=AN422、KT1=AMP1_IR>50 等；区域19 T3=MM264、T4=MM261；区域20 T5=MM261", "门限按《煤矿安全规程》(2025)表19（不是数据来源矿井自己的 W/A 门限），因此“超限”次数反映的是按中国规程判定的结果", "数据集中没有一氧化碳和局扇开停：CO 视为无数据、局扇视为运转，相关规则不参与回测", "抖动：同一规则同一测点清除后 60s 内再次触发；瞬现：持续不足 5s；报警洪水：10 分钟内告警超过 10 条（ISA-18.2，据 Siemens 2021 白皮书转引）" ]
+}

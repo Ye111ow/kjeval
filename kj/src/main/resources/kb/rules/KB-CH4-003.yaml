@@ -1,0 +1,39 @@
+id: KB-CH4-003
+name: 甲烷上升趋势预警（预计到达报警浓度）
+version: 2
+status: test
+type: 趋势预测
+scope:
+  each: {kind: METHANE, thresholds: true}
+params:
+  LEAD: {value: 600, unit: s, basis: 平台设定：给值班员约 10 分钟处置时间，与 Chang 2024 的“预测＋分级”思路一致；用回测检验触发频次}
+  FLOOR: {value: 0.7, unit: 倍报警浓度, basis: 平台设定：v1 取 0.5 时回测每天 41 次，提高到报警浓度 70% 以上才外推}
+  MINSLOPE: {value: 0.02, unit: "%/min", basis: 平台设定：数据分辨率 0.1%，低于该斜率视为平稳}
+levels:
+  - level: 预警
+    when: "self.value >= $FLOOR * self.alarmTh and self.slope(5m) >= $MINSLOPE and self.timeTo(self.alarmTh, 5m) <= $LEAD"
+    onDelay: 1m
+    offDelay: 1m
+suppress: "self.calibrating(5m)"
+suppressNote: 标校前后的浓度变化不做趋势外推
+rationale:
+  cause: 近 5 分钟甲烷按最小二乘斜率外推，预计 10 分钟内达到报警浓度
+  consequence: 若不处置将很快超限
+  action: 加强监视，检查风量与采掘速度，必要时减速或停止作业
+  responseTime: 10 分钟内
+references:
+  - {source: CHANG2024, clause: 多测点预测与分级预警}
+  - {source: ZHU2024, clause: 瓦斯超限预警（超限前预警）}
+  - {source: FT2019, clause: 第49条（发现瓦斯涌出异常等现象应及时发出预警）}
+falsePositives:
+  - 割煤、放炮后的短时涌出（浓度会回落，关延时 1 分钟避免频繁起落）
+changeLog: v2（回测后）：浓度门槛 0.5→0.7 倍报警浓度，增加 1 分钟开延时
+tests:
+  - name: 持续上升至接近报警浓度
+    locations: {self: 采煤工作面回风隅角}
+    series: {self: "0.3x300, 0.3->0.9x300, 0.9x400"}
+    expect: ["560:预警", "882:正常"]
+  - name: 平稳的中等浓度不预警
+    locations: {self: 采煤工作面回风隅角}
+    series: {self: "0.6x900"}
+    expect: []

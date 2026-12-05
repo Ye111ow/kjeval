@@ -1,0 +1,30 @@
+id: KB-CH4-002
+name: 甲烷浓度超过 3%
+version: 1
+status: stable
+type: 阈值
+scope:
+  each: {kind: METHANE}
+levels:
+  - level: 紧急核查
+    when: "self.value > 3.0"
+    clear: "self.value <= 3.0"
+suppress: "self.calibrating(2m)"
+suppressNote: 标校状态下的读数不计
+rationale:
+  cause: 甲烷浓度超过 3%（有效读数，超量程或故障码不计）
+  consequence: 接近爆炸下限，风险极高
+  action: 停电撤人，立即派员现场核查并查明原因
+  responseTime: 立即
+references:
+  - {source: N2021A, clause: 第五部分（甲烷浓度超过3%的立即派员现场核查）}
+falsePositives:
+  - 传感器故障输出越界值（超量程时有效值为空，不会触发）
+  - 读数恰为满量程（4.0）且多个测点同时出现，多为测试；但满量程时真实浓度可能更高，按安全原则仍报警，由现场核查
+tests:
+  - name: 有效读数超过 3%
+    series: {self: "0.3x30, 3.5x20, 0.5x10"}
+    expect: ["30:紧急核查", "50:正常"]
+  - name: 故障码 30.0 不触发（超量程）
+    series: {self: "0.3x30, 30x20, 0.3x10"}
+    expect: []

@@ -1,0 +1,38 @@
+id: KB-CH4-004
+name: 瓦斯忽大忽小（异常波动）
+version: 2
+status: test
+type: 变化率与波动
+scope:
+  each: {kind: METHANE, thresholds: true}
+params:
+  W: {value: 120, unit: s, basis: 平台设定：通知未给时间窗，取 2 分钟（约 1 个巡检周期的数十倍，足以覆盖一次“忽大忽小”）}
+  EPS: {value: 0.25, unit: "%CH4", basis: 按通知原文“变化超过0.2个百分点”，每一次升或降都须超过 0.2（数据分辨率 0.1% 时即至少 0.3）；v1 用 0.1 时回测每天 68 次，过宽}
+  N: {value: 2, unit: 次, basis: 平台设定：至少一升一降再一升（或反之）才算“忽大忽小”}
+levels:
+  - level: 报警
+    when: "self.range($W) > $EPS and self.reversals($W, $EPS) >= $N"
+    offDelay: 2m
+suppress: "self.calibrating(5m)"
+suppressNote: 标校通气与撤气造成的升降不计
+rationale:
+  cause: 2 分钟内甲烷变化超过 0.2 个百分点且来回升降
+  consequence: 可能是突出预兆（瓦斯涌出忽大忽小），也可能是传感器受干扰
+  action: 立即停止生产，分析原因，制定措施
+  responseTime: 立即
+references:
+  - {source: N2022, clause: 第七部分（瓦斯忽大忽小，变化超过0.2个百分点时，要立即停止生产，分析原因，制定措施）}
+  - {source: FT2019, clause: 第50条（突出预兆：瓦斯涌出持续增大或者忽大忽小）}
+falsePositives:
+  - 电磁干扰（可结合 KB-DQ-004 单点跳变区分）
+changeLog: v2（回测后）：升降幅度判据由 0.1 改为“超过 0.2 个百分点”
+tests:
+  - name: 0.3 与 0.6 之间反复跳动
+    series: {self: "0.4x150, 0.3~0.6x60, 0.4x300"}
+    expect: ["152:报警", "450:正常"]
+  - name: 0.1 个百分点的小幅跳动不算
+    series: {self: "0.4x150, 0.4~0.5x60, 0.4x300"}
+    expect: []
+  - name: 单调上升不算忽大忽小
+    series: {self: "0.3x150, 0.3->0.8x120, 0.8x100"}
+    expect: []

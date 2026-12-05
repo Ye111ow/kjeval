@@ -1,0 +1,35 @@
+id: KB-DQ-002
+name: 割煤期间甲烷长时间归零
+version: 2
+status: test
+type: 数据质量＋工况
+scope:
+  each: {kind: METHANE, locations: [采煤工作面回风隅角, 采煤工作面回风巷]}
+  roles: [shearer]
+params:
+  Z: {value: 1800, unit: s, basis: 平台设定：通知只写“长时间数据归零”，取 30 分钟；采煤机在割煤时工作面附近甲烷长期为 0 不合常理}
+levels:
+  - level: 提示
+    when: "self.zeroFor >= $Z and shearer.avg(10m) >= 0.5"
+rationale:
+  cause: 采煤机割煤期间，工作面附近甲烷读数连续为 0
+  consequence: 传感器可能失效、被遮挡或数据被篡改
+  action: 派员现场核查传感器，用便携仪比对
+  responseTime: 当班
+references:
+  - {source: N2021A, clause: 第五部分（甲烷或一氧化碳浓度长时间数据归零的立即派员现场核查）}
+  - {source: N2022, clause: 第八部分（包裹传感器、删改数据等违法行为）}
+changeLog: v2（回测后）：只用于回风隅角与回风巷（数据论文指出这两处浓度最高、最关键）；工作面测点浓度常年接近 0，归零或不变属正常
+tests:
+  - name: 割煤时连续为 0
+    locations: {self: 采煤工作面回风隅角}
+    series:
+      self: "0.3x300, 0x1900"
+      shearer: "1x2200"
+    expect: ["2100:提示"]
+  - name: 停产时为 0 不提示
+    locations: {self: 采煤工作面回风隅角}
+    series:
+      self: "0.3x300, 0x1900"
+      shearer: "0x2200"
+    expect: []

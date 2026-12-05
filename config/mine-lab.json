@@ -1,0 +1,233 @@
+{
+  "mineCode" : "320311B0010000000001",
+  "mineName" : "演示矿井（虚拟）",
+  "systemModel" : "KJEval-SIM",
+  "mode" : "lab",
+  "pollMs" : 2000,
+  "replaySpeed" : 1.0,
+  "regions" : [ {
+    "id" : 18,
+    "name" : "12301综采工作面",
+    "stationNo" : "01",
+    "points" : [ {
+      "id" : "T0",
+      "name" : "12301回风隅角甲烷",
+      "kind" : "METHANE",
+      "location" : "采煤工作面回风隅角",
+      "thresholds" : {
+        "alarm" : 1.0,
+        "cut" : 1.5,
+        "restore" : 1.0,
+        "basis" : "《煤矿安全规程》(2025)第536条表19·采煤工作面回风隅角"
+      },
+      "source" : "dataset:MM263",
+      "cutRelays" : [ "K1" ],
+      "faultLock" : true
+    }, {
+      "id" : "T1",
+      "name" : "12301工作面甲烷",
+      "kind" : "METHANE",
+      "location" : "采煤工作面",
+      "thresholds" : {
+        "alarm" : 1.0,
+        "cut" : 1.5,
+        "restore" : 1.0,
+        "basis" : "《煤矿安全规程》(2025)第536条表19·低瓦斯和高瓦斯矿井的采煤工作面"
+      },
+      "source" : "dataset:MM262",
+      "cutRelays" : [ "K1" ],
+      "faultLock" : true
+    }, {
+      "id" : "T2",
+      "name" : "12301回风巷甲烷",
+      "kind" : "METHANE",
+      "location" : "采煤工作面回风巷",
+      "thresholds" : {
+        "alarm" : 1.0,
+        "cut" : 1.0,
+        "restore" : 1.0,
+        "basis" : "《煤矿安全规程》(2025)第536条表19·采煤工作面回风巷"
+      },
+      "source" : "dataset:MM256",
+      "cutRelays" : [ "K1" ],
+      "faultLock" : true
+    }, {
+      "id" : "FS1",
+      "name" : "12301回风巷风速",
+      "kind" : "WIND",
+      "location" : "采煤工作面回风巷",
+      "thresholds" : null,
+      "source" : "dataset:AN422",
+      "cutRelays" : [ ],
+      "faultLock" : false
+    }, {
+      "id" : "WD1",
+      "name" : "12301回风巷温度",
+      "kind" : "TEMP",
+      "location" : "采煤工作面回风巷",
+      "thresholds" : null,
+      "source" : "dataset:TP1711",
+      "cutRelays" : [ ],
+      "faultLock" : false
+    }, {
+      "id" : "CO1",
+      "name" : "12301回风巷一氧化碳",
+      "kind" : "CO",
+      "location" : "采煤工作面回风巷",
+      "thresholds" : {
+        "alarm" : 24.0,
+        "cut" : null,
+        "restore" : null,
+        "basis" : "《煤矿安全规程》(2025)第541条：一氧化碳报警浓度≥0.0024%"
+      },
+      "source" : "sim:CO1",
+      "cutRelays" : [ ],
+      "faultLock" : false
+    }, {
+      "id" : "KT1",
+      "name" : "12301采煤机开停",
+      "kind" : "EQUIPMENT",
+      "location" : "采煤机",
+      "thresholds" : null,
+      "source" : "dataset:AMP1_IR>50",
+      "cutRelays" : [ ],
+      "faultLock" : false
+    }, {
+      "id" : "CJ1",
+      "name" : "12301采煤机牵引速度",
+      "kind" : "FREQ",
+      "location" : "采煤机",
+      "thresholds" : null,
+      "source" : "dataset:V",
+      "cutRelays" : [ ],
+      "faultLock" : false
+    }, {
+      "id" : "CJ2",
+      "name" : "12301采煤机牵引方向",
+      "kind" : "SHEARER_DIR",
+      "location" : "采煤机",
+      "thresholds" : null,
+      "source" : "dataset:F_SIDE>0.75",
+      "cutRelays" : [ ],
+      "faultLock" : false
+    } ],
+    "relays" : [ {
+      "id" : "K1",
+      "name" : "12301工作面断电器",
+      "area" : "工作面及其回风巷内全部非本质安全型电气设备电源",
+      "fanRelay" : false
+    } ],
+    "windLock" : null
+  }, {
+    "id" : 19,
+    "name" : "12302掘进工作面",
+    "stationNo" : "02",
+    "points" : [ {
+      "id" : "T3",
+      "name" : "12302掘进工作面甲烷",
+      "kind" : "METHANE",
+      "location" : "掘进工作面",
+      "thresholds" : {
+        "alarm" : 1.0,
+        "cut" : 1.5,
+        "restore" : 1.0,
+        "basis" : "《煤矿安全规程》(2025)第536条表19·煤巷、半煤岩巷和有瓦斯涌出岩巷的掘进工作面"
+      },
+      "source" : "dataset:MM264",
+      "cutRelays" : [ "K2" ],
+      "faultLock" : true
+    }, {
+      "id" : "T4",
+      "name" : "12302掘进回风流甲烷",
+      "kind" : "METHANE",
+      "location" : "掘进工作面回风流",
+      "thresholds" : {
+        "alarm" : 1.0,
+        "cut" : 1.0,
+        "restore" : 1.0,
+        "basis" : "《煤矿安全规程》(2025)第536条表19·掘进工作面回风流中"
+      },
+      "source" : "dataset:MM261",
+      "cutRelays" : [ "K2" ],
+      "faultLock" : true
+    }, {
+      "id" : "JF1",
+      "name" : "12302局部通风机开停",
+      "kind" : "FAN",
+      "location" : "掘进工作面",
+      "thresholds" : null,
+      "source" : "sim:JF1",
+      "cutRelays" : [ ],
+      "faultLock" : false
+    } ],
+    "relays" : [ {
+      "id" : "K2",
+      "name" : "12302掘进断电器",
+      "area" : "掘进巷道内全部非本质安全型电气设备电源",
+      "fanRelay" : false
+    }, {
+      "id" : "K3",
+      "name" : "12302局部通风机控制",
+      "area" : "局部通风机",
+      "fanRelay" : true
+    } ],
+    "windLock" : {
+      "fanPoint" : "JF1",
+      "methanePoint" : "T3",
+      "cutRelays" : [ "K2" ],
+      "fanRelay" : "K3"
+    }
+  }, {
+    "id" : 20,
+    "name" : "一采区回风巷及变电所",
+    "stationNo" : "03",
+    "points" : [ {
+      "id" : "T5",
+      "name" : "一采区回风巷甲烷",
+      "kind" : "METHANE",
+      "location" : "采区回风巷",
+      "thresholds" : {
+        "alarm" : 1.0,
+        "cut" : 1.0,
+        "restore" : 1.0,
+        "basis" : "《煤矿安全规程》(2025)第536条表19·采（盘）区回风巷"
+      },
+      "source" : "dataset:MM261",
+      "cutRelays" : [ "K4" ],
+      "faultLock" : true
+    }, {
+      "id" : "FS2",
+      "name" : "一采区回风巷风速",
+      "kind" : "WIND",
+      "location" : "采区回风巷",
+      "thresholds" : null,
+      "source" : "dataset:AN311",
+      "cutRelays" : [ ],
+      "faultLock" : false
+    } ],
+    "relays" : [ {
+      "id" : "K4",
+      "name" : "一采区变电所馈出开关",
+      "area" : "采（盘）区回风巷内全部非本质安全型电气设备电源",
+      "fanRelay" : false
+    } ],
+    "windLock" : null
+  } ],
+  "remoteRules" : [ {
+    "id" : "R1",
+    "sensorRegion" : 18,
+    "sensorPoint" : "T2",
+    "relayRegion" : 20,
+    "relayId" : "K4",
+    "basis" : "异地控制（AQ 6201—2019 第3.47条）：12301回风巷甲烷超限时，由中心站转发命令切断一采区变电所馈出电源"
+  } ],
+  "defects" : {
+    "noLocalControl" : false,
+    "noResume" : false,
+    "naiveFraming" : false,
+    "noReadTimeout" : false,
+    "slowFailover" : false,
+    "noTimeSync" : false
+  },
+  "uploadDir" : "runtime/upload"
+}
